@@ -416,6 +416,8 @@ function App() {
   };
 
   const copyComparisonLink = async () => {
+    if (!leftModel || !rightModel) return;
+
     const shareUrl = new URL(window.location.href);
     shareUrl.searchParams.set("view", "compare");
     shareUrl.searchParams.set("metric", locationState.metric);
@@ -797,7 +799,7 @@ function App() {
                 <button
                   className="primary-action"
                   type="button"
-                  disabled={!locationState.leftId || !locationState.rightId}
+                  disabled={!leftModel || !rightModel}
                   onClick={() => updateLocationState({ view: "compare" })}
                 >
                   Compare all indexes
@@ -822,7 +824,7 @@ function App() {
                 <button
                   className="share-button"
                   type="button"
-                  disabled={!locationState.leftId || !locationState.rightId}
+                  disabled={!leftModel || !rightModel}
                   onClick={copyComparisonLink}
                   aria-label={shareNotice || "Copy comparison link"}
                 >
