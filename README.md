@@ -28,9 +28,10 @@ Other sources were not incorporated: Artificial Analysis says it has no public A
 
 ## Interface
 
+- A full-bleed GradientASCII horizon opens the benchmark workspace; the live tier list enters below it.
 - Search, filter by provider, and sort the current category's reported scores.
 - Choose two distinct models from the benchmark view or comparison selectors.
 - Compare all available indexes, swap models, and copy a URL that preserves the selected models and view.
-- The React Bits Threads shader is decorative and falls back when WebGL is unavailable or reduced motion/transparency is requested.
+- GSAP introduces the hero and reveals the benchmark workspace as it enters view. Reduced-motion and reduced-transparency preferences disable shader animation; a static CSS horizon remains when WebGL is unavailable.
 
-The React Bits Threads component and its license terms are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The React Bits GradientASCII component and its license terms are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

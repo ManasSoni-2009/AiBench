@@ -2,33 +2,31 @@
 name: AiBench
 description: An evidence-first workspace for exploring and comparing AI model benchmarks.
 colors:
-  ground: "#0c1210"
-  ground-raised: "#121b17"
-  glass: "rgba(22, 32, 27, 0.78)"
-  glass-heavy: "rgba(17, 26, 22, 0.94)"
-  ink: "#edf4ee"
-  ink-soft: "#c1d0c7"
-  ink-muted: "#9cafa4"
-  mint: "#bcf2d1"
-  mint-ink: "#0e2117"
-  lime: "#d9e79b"
-  blue: "#a7cfce"
-  coral: "#f0ad96"
-  line: "rgba(218, 241, 227, 0.1)"
+  ground: "#070c18"
+  ground-raised: "#0d1730"
+  glass: "rgba(13, 27, 58, 0.72)"
+  glass-heavy: "rgba(8, 17, 39, 0.96)"
+  ink: "#f6f8ff"
+  ink-soft: "#d2e0fa"
+  ink-muted: "#9eb2d5"
+  blue: "#1e3fd8"
+  ice: "#a5d8ff"
+  cyan: "#38bdf8"
+  line: "rgba(165, 216, 255, 0.14)"
 typography:
   display:
-    fontFamily: "Instrument Sans Variable, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, Segoe UI, sans-serif"
     fontSize: "clamp(2.8rem, 5vw, 4.25rem)"
     fontWeight: 620
     lineHeight: 0.98
     letterSpacing: "-0.06em"
   body:
-    fontFamily: "Instrument Sans Variable, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, Segoe UI, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Instrument Sans Variable, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, Segoe UI, sans-serif"
     fontSize: "12px"
     fontWeight: 500
     lineHeight: 1.4
@@ -49,8 +47,8 @@ components:
     backgroundColor: "{colors.glass}"
     rounded: "{rounded.lg}"
   primary-action:
-    backgroundColor: "{colors.mint}"
-    textColor: "{colors.mint-ink}"
+    backgroundColor: "{colors.ice}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.sm}"
 ---
 
@@ -58,51 +56,52 @@ components:
 
 ## Overview
 
-**Creative North Star: “Evidence in a quiet glass lab.”**
+**Creative North Star: “A horizon of evidence.”**
 
-AiBench is a calm, high-density research instrument. Its dark graphite ground and restrained mint highlights make benchmark values easy to scan, while translucent surfaces add spatial depth without competing with the data. Instrument Sans gives the interface a distinctive, quietly editorial voice; IBM Plex Mono makes measurements easy to compare.
+AiBench is a calm, high-density research workspace framed by a deep-blue GradientASCII horizon. A saturated electric-blue and ice-blue palette carries through the whole interface; liquid glass gives navigation and work surfaces depth without competing with benchmark values. IBM Plex Sans keeps the interface open at dense UI sizes; IBM Plex Mono makes measurements easy to compare.
 
 The visual system reinforces the product's core promise: each score belongs to a specific index, missing values remain visibly missing, and comparisons do not collapse into one overall rank.
 
 **Key Characteristics:**
 - Measured, evidence-first copy and hierarchy.
-- Glass used to distinguish structural surfaces, not as decoration.
-- Mint for active states and actions; coral for errors.
-- Motion is brief, interruptible by navigation, and removed for reduced-motion preferences.
+- The horizon shader is the signature move; it stays behind the first viewport and out of dense benchmark content.
+- Glass distinguishes structural surfaces, not decoration.
+- Ice blue and cyan mark active states and actions; coral is reserved for errors.
+- GSAP stages the hero and reveals the work areas on scroll. Reduced motion disables those effects and the shader animation.
 
 ## Colors
 
-The palette stays near-black and botanical, with cool neutrals for legibility and a small set of data accents.
+The palette pairs a near-black navy ground with the user-specified electric-blue, white, ice-blue, and cyan shader colors. The blues remain present in navigation, filters, selected categories, tier markers, comparison results, and supporting surfaces; the rest of the interface is not a neutral screen with a lone accent.
 
 ### Primary
-- **Signal Mint** (`#bcf2d1`): Selected categories, links, focus accents, and primary actions.
-- **Dark Mint Ink** (`#0e2117`): Text on the mint primary action.
+- **Electric Blue** (`#1e3fd8`): Horizon signature and concentrated selection cues.
+- **Ice Blue** (`#a5d8ff`): Links, selected categories, focus accents, and primary actions.
+- **Signal Cyan** (`#38bdf8`): Active data and secondary highlight.
+- **White** (`#f6f8ff`): Shader highlight and high-priority type.
 
 ### Secondary
-- **Quiet Lime** (`#d9e79b`): Background shader highlight; keep it atmospheric.
-- **Glacier Blue** (`#a7cfce`): Supporting data accent where a distinct cool cue is needed.
-- **Soft Coral** (`#f0ad96`): Errors and source failures, never ordinary score decoration.
+- **Soft Coral** (`#ff9b9b`): Errors and source failures, never ordinary score decoration.
 
 ### Neutral
-- **Graphite Ground** (`#0c1210`): Page background.
-- **Raised Graphite** (`#121b17`): Recessed and raised structural regions.
-- **Glass Surface** (`rgba(22, 32, 27, 0.78)`): Primary translucent panels.
-- **Heavy Glass** (`rgba(17, 26, 22, 0.94)`): Dense or high-contrast controls.
-- **Primary Ink** (`#edf4ee`): Headings and key values.
-- **Soft Ink** (`#c1d0c7`): Supporting content.
-- **Muted Ink** (`#9cafa4`): Secondary labels and metadata.
-- **Fine Divider** (`rgba(218, 241, 227, 0.1)`): Subtle panel and row separation.
+- **Night Ground** (`#070c18`): Page background.
+- **Raised Navy** (`#0d1730`): Recessed and raised structural regions.
+- **Glass Surface** (`rgba(13, 27, 58, 0.72)`): Primary translucent panels.
+- **Heavy Glass** (`rgba(8, 17, 39, 0.96)`): Dense or high-contrast controls.
+- **Primary Ink** (`#f6f8ff`): Headings and key values.
+- **Soft Ink** (`#d2e0fa`): Supporting content.
+- **Muted Ink** (`#9eb2d5`): Secondary labels and metadata.
+- **Fine Divider** (`rgba(165, 216, 255, 0.14)`): Subtle panel and row separation.
 
 ### Named Rules
 **The One Index Rule.** Color and tier position never imply a universal model winner; show results only in the index that produced them.
 
 ## Typography
 
-**Display Font:** Instrument Sans Variable  
-**Body Font:** Instrument Sans Variable  
-**Label/Mono Font:** IBM Plex Mono for measurement-adjacent numerals
+- **Display:** IBM Plex Sans Variable
+- **Body:** IBM Plex Sans Variable
+- **Label/Mono:** IBM Plex Mono for measurement-adjacent numerals
 
-**Character:** Instrument Sans is precise and open at dense UI sizes. Larger headings use tight tracking and compact line-height; IBM Plex Mono gives measurement numerals a distinct, functional voice.
+**Character:** IBM Plex Sans is precise and open at dense UI sizes. Larger headings use tight tracking and compact line-height; IBM Plex Mono gives measurement numerals a distinct, functional voice.
 
 ### Hierarchy
 - **Display** (620, `clamp(2.8rem, 5vw, 4.25rem)`, `0.98` line-height): Main page heading.
@@ -119,11 +118,11 @@ Keep related controls close to the data they affect. Search, provider filter, an
 
 ## Elevation & Depth
 
-Depth is a hybrid of tonal layering and soft, offset shadows. Translucency is reserved for floating navigation and workspace panels, backed by blur and saturation; it should never reduce score or label contrast. The Threads shader is masked behind the first viewport and has a static fallback. Reduced transparency replaces blurred glass with opaque graphite.
+Depth is a hybrid of tonal layering and soft, offset shadows. Translucency is reserved for floating navigation and workspace panels, backed by blur and saturation; it should never reduce score or label contrast. GradientASCII is full-bleed behind the hero only, with a static CSS horizon fallback. Reduced transparency disables the WebGL layer and replaces blurred glass with opaque navy.
 
 ### Shadow Vocabulary
-- **Structural float** (`0 24px 72px rgba(0, 0, 0, 0.34)`): Large panel separation from the page ground.
-- **Navigation float** (`0 10px 32px rgba(0, 0, 0, 0.18)`): Sticky masthead lift.
+- **Structural float** (`0 24px 72px rgba(0, 0, 0, 0.42)`): Large panel separation from the page ground.
+- **Navigation float** (`0 10px 32px rgba(0, 0, 0, 0.24)`): Sticky masthead lift.
 
 ## Shapes
 
@@ -132,10 +131,10 @@ Panels use a generous `26px` radius; controls and compact surfaces use `10–17p
 ## Components
 
 ### Buttons and controls
-- **Primary action:** Mint surface with dark mint ink, `10px` radius, clear disabled state, and a short press response.
-- **Secondary actions:** Dark translucent surface, quiet border, and mint-tinted hover/focus state.
+- **Primary action:** Ice-blue surface with night-ground ink, `10px` radius, clear disabled state, and a short press response.
+- **Secondary actions:** Dark-blue translucent surface, quiet ice-blue border, and cyan-tinted hover/focus state.
 - **Inputs and selects:** Near-opaque graphite controls with visible labels and a distinct focus ring; never rely on placeholder text as the accessible name.
-- **Category tabs:** Desktop chips wrap; at narrow widths they scroll horizontally. Keep a clear selected state, reported-score count, arrow-key navigation, and a `44px` minimum touch height. A missing count is a dash, not zero.
+- **Category tabs:** Desktop chips wrap; at narrow widths they scroll horizontally. Keep a clear ice-blue selected state, reported-score count, arrow-key navigation, and a `44px` minimum touch height. A missing count is a dash, not zero.
 
 ### Benchmark rows
 - **Tier bands:** Group by relative rank within the selected index. Preserve ties and the original source score.

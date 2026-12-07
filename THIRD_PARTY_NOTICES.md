@@ -1,8 +1,14 @@
 # Third-party notices
 
-## React Bits — Threads
+## React Bits — GradientASCII
 
-The Threads background component is adapted from [React Bits](https://reactbits.dev/backgrounds/threads).
+The official TypeScript/Tailwind GradientASCII component is used for AiBench's decorative hero background. Its API and installation recipe are documented by React Bits:
+
+- Component source: <https://github.com/DavidHDev/react-bits/blob/main/src/ts-tailwind/Backgrounds/GradientASCII/GradientASCII.tsx>
+- Registry item: <https://github.com/DavidHDev/react-bits/blob/main/public/r/GradientASCII-TS-TW.json>
+- Component page: <https://reactbits.dev/backgrounds/gradient-ascii>
+
+The configured look uses the documented `colors`, `shape`, `characters`, `cellSize`, and `density` props. The canvas is decorative and `aria-hidden`; the application provides a CSS horizon when WebGL2 is unavailable or motion/transparency preferences disable the shader.
 
 Source: <https://github.com/DavidHDev/react-bits>  
 License: MIT + Commons Clause License Condition v1.0  
@@ -55,11 +61,11 @@ The license text retrieved for this implementation:
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
-## Instrument Sans and IBM Plex Mono
+## IBM Plex Sans and IBM Plex Mono
 
-The app bundles Instrument Sans and IBM Plex Mono through Fontsource packages:
+The app bundles IBM Plex Sans and IBM Plex Mono through Fontsource packages:
 
-- Instrument Sans: Copyright 2022 The Instrument Sans Project Authors (<https://github.com/Instrument/instrument-sans>).
+- IBM Plex Sans: Copyright 2017 IBM Corp. All rights reserved.
 - IBM Plex Mono: Copyright 2017 IBM Corp. All rights reserved.
 
 Both font families are licensed under the SIL Open Font License, Version 1.1. The license text is included here as required when fonts are bundled with software:

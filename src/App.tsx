@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowLeftRight,
   ArrowRight,
   Check,
@@ -13,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { fetchModelCatalog, type CatalogSnapshot, type ModelRecord } from "./data/openRouter";
 import {
   METRICS,
@@ -28,7 +30,9 @@ import {
   type ComparisonOutcome,
   type TierGroup,
 } from "./lib/scoring";
-import ThreadsBackground from "./components/ThreadsBackground";
+import GradientASCIIBackground from "./components/GradientASCIIBackground";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type ViewName = "tiers" | "compare";
 
@@ -139,13 +143,15 @@ function SourceDisclosure({
   fetchedAt,
   expanded,
   onToggle,
+  className = "",
 }: {
   fetchedAt: Date | null;
   expanded: boolean;
   onToggle: () => void;
+  className?: string;
 }) {
   return (
-    <section className={`source-disclosure ${expanded ? "is-open" : ""}`}>
+    <section className={["source-disclosure", className, expanded ? "is-open" : ""].filter(Boolean).join(" ")}>
       <button
         className="source-disclosure-toggle"
         type="button"
@@ -310,6 +316,10 @@ function App() {
   }, []);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [locationState.view, reducedMotion]);
+
+  useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
     setError("");
@@ -330,24 +340,58 @@ function App() {
   useEffect(() => {
     if (reducedMotion || !rootRef.current) return;
     const context = gsap.context(() => {
-      const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-      timeline
-        .fromTo(".masthead", { y: -8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.42 })
-        .fromTo(".intro-copy", { y: 14, autoAlpha: 0, filter: "blur(7px)" }, {
+      const timeline = gsap.timeline({ defaults: { ease: "expo.out" } });
+      timeline.fromTo(".masthead", { y: -10, autoAlpha: 0, filter: "blur(4px)" }, {
+        y: 0,
+        autoAlpha: 1,
+        filter: "blur(0px)",
+        duration: 0.6,
+      });
+
+      if (locationState.view === "tiers") {
+        timeline
+          .fromTo(".hero-copy", { y: 24, autoAlpha: 0, filter: "blur(8px)" }, {
+            y: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: 0.9,
+          }, "-=0.28")
+          .fromTo(".hero-leader-card", { y: 18, autoAlpha: 0, filter: "blur(6px)" }, {
+            y: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: 0.82,
+          }, "-=0.58")
+          .fromTo(".hero-scroll-cue", { autoAlpha: 0 }, {
+            autoAlpha: 1,
+            duration: 0.4,
+          }, "-=0.3");
+
+        gsap.utils.toArray<HTMLElement>(".scroll-reveal").forEach((element) => {
+          gsap.fromTo(element, { y: 18, autoAlpha: 0, filter: "blur(4px)" }, {
+            y: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: 0.78,
+            ease: "expo.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+      } else {
+        timeline.fromTo(".comparison-view", { y: 16, autoAlpha: 0, filter: "blur(6px)" }, {
           y: 0,
           autoAlpha: 1,
           filter: "blur(0px)",
-          duration: 0.58,
-        }, "-=0.16")
-        .fromTo(".workbench-column, .compare-dock", { y: 12, autoAlpha: 0 }, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.46,
-          stagger: 0.08,
-        }, "-=0.22");
+          duration: 0.78,
+        }, "-=0.2");
+      }
     }, rootRef);
     return () => context.revert();
-  }, [locationState.view, reducedMotion, Boolean(snapshot)]);
+  }, [locationState.view, reducedMotion]);
 
   const models = snapshot?.models ?? [];
   const allProviders = useMemo(
@@ -382,6 +426,7 @@ function App() {
   const rightModel = models.find((model) => model.id === locationState.rightId);
   const selectedIds = [locationState.leftId, locationState.rightId].filter(Boolean);
   const currentMetric = METRICS.find((metric) => metric.key === locationState.metric) ?? METRICS[0];
+  const leaderModel = rankedModels[0];
 
   const addModelToComparison = (id: string) => {
     if (!locationState.leftId) {
@@ -445,8 +490,10 @@ function App() {
 
   return (
     <div ref={rootRef} className={rootClassName}>
-      <ThreadsBackground enabled={!reducedMotion && !reducedTransparency} />
-      <div className="app-content">
+      {locationState.view === "tiers" ? (
+        <GradientASCIIBackground enabled={!reducedMotion && !reducedTransparency} />
+      ) : null}
+      <div className={`app-content ${locationState.view === "compare" ? "comparison-shell" : ""}`}>
         <header className="masthead">
           <a className="brand" href="/" aria-label="AiBench home" onClick={(event) => {
             event.preventDefault();
@@ -498,25 +545,95 @@ function App() {
         </header>
 
         <main>
-          <section className="intro">
-            <div className="intro-copy">
-              <h1>Benchmarks, in context.</h1>
-              <p>
-                Explore model results by index. Compare the evidence that exists—without turning
-                missing scores into zeros or unlike measures into one rank.
-              </p>
-            </div>
-            <div className="feed-stamp" aria-live="polite">
-              <span className="feed-stamp-label">Live catalog</span>
-              {snapshot ? (
-                <span className="feed-stamp-value">
-                  {models.length} models · fetched {formatTime(snapshot.fetchedAt)}
-                </span>
-              ) : (
-                <span className="feed-stamp-value">{loading ? "Reading public source…" : "No source response"}</span>
-              )}
-            </div>
-          </section>
+          {locationState.view === "tiers" ? (
+            <section className="intro" aria-labelledby="hero-heading">
+              <div className="hero-copy">
+                <h1 id="hero-heading">Models don’t fit on one leaderboard.</h1>
+                <p>
+                  Explore reported scores across separate benchmark indexes. Compare two models on
+                  the same measures—without inventing a universal winner.
+                </p>
+                <div className="hero-actions">
+                  <button
+                    className="hero-primary-action"
+                    type="button"
+                    onClick={() => document.getElementById("rankings")?.scrollIntoView({
+                      behavior: reducedMotion ? "auto" : "smooth",
+                    })}
+                  >
+                    Explore benchmark tiers
+                    <ArrowDown size={16} aria-hidden="true" />
+                  </button>
+                  <button
+                    className="hero-secondary-action"
+                    type="button"
+                    onClick={() => updateLocationState({ view: "compare" })}
+                  >
+                    Compare two models
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <aside className="hero-leader-card" aria-label="Leading model in the selected index" aria-live="polite">
+                <div className="leader-card-top">
+                  <span className="leader-card-label">Current index</span>
+                  <span className={`leader-card-status ${error ? "is-error" : snapshot ? "is-live" : ""}`}>
+                    <span className="status-pip" aria-hidden="true" />
+                    {error ? snapshot ? "Refresh failed" : "Source offline" : loading ? "Loading source" : "Source connected"}
+                  </span>
+                </div>
+                <div className="leader-card-index">
+                  <strong>{currentMetric.label}</strong>
+                  <span>Artificial Analysis</span>
+                </div>
+                {leaderModel ? (
+                  <div className="leader-card-model">
+                    <div className="leader-card-identity">
+                      <span>Top reported</span>
+                      <strong>{leaderModel.name}</strong>
+                      <small>{leaderModel.provider}</small>
+                    </div>
+                    <div className="leader-card-score">
+                      <strong>{formatScore(leaderModel.score)}</strong>
+                      <span>index score</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="leader-card-empty" role="status">
+                    <strong>{loading ? "Waiting for the live catalog" : "No score reported"}</strong>
+                    <span>
+                      {loading
+                        ? "The leading model appears when a source response is available."
+                        : error
+                          ? "Retry the catalog from the control in the navigation."
+                          : `No values are reported for ${currentMetric.label}.`}
+                    </span>
+                  </div>
+                )}
+                <div className="leader-card-footer">
+                  <span>
+                    {snapshot ? `Response received ${formatTime(snapshot.fetchedAt)}` : "No catalog response yet"}
+                  </span>
+                  <a href={OPENROUTER_MODELS_PAGE} target="_blank" rel="noreferrer">
+                    OpenRouter source
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </div>
+              </aside>
+              <button
+                type="button"
+                className="hero-scroll-cue"
+                onClick={() => document.getElementById("rankings")?.scrollIntoView({
+                  behavior: reducedMotion ? "auto" : "smooth",
+                })}
+              >
+                <span className="scroll-cue-line" aria-hidden="true" />
+                Scroll to explore
+                <ChevronDown size={15} aria-hidden="true" />
+              </button>
+            </section>
+          ) : null}
 
           {error ? (
             <div className="error-banner" role="alert">
@@ -529,9 +646,9 @@ function App() {
           ) : null}
 
           {locationState.view === "tiers" ? (
-            <div className="workspace-grid">
+            <div className="workspace-grid" id="rankings">
               <section className="workbench-column" aria-labelledby="explore-heading">
-                <div className="section-heading">
+                <div className="section-heading scroll-reveal">
                   <div>
                     <h2 id="explore-heading">Explore by category</h2>
                     <p>Each list is ranked only within its selected index.</p>
@@ -542,7 +659,7 @@ function App() {
                   </span>
                 </div>
 
-                <div className="metric-tabs" role="tablist" aria-label="Benchmark categories">
+                <div className="metric-tabs scroll-reveal" role="tablist" aria-label="Benchmark categories">
                   {METRICS.map((metric, index) => {
                     const count = metricAvailability(models, metric.key).scored;
                     return (
@@ -583,7 +700,7 @@ function App() {
                   })}
                 </div>
 
-                <div className="filters-bar">
+                <div className="filters-bar scroll-reveal">
                   <label className="search-field">
                     <Search size={16} aria-hidden="true" />
                     <span className="visually-hidden">Search models</span>
@@ -627,7 +744,7 @@ function App() {
                 </div>
 
                 <section
-                  className="benchmark-board"
+                  className="benchmark-board scroll-reveal"
                   id="selected-index-panel"
                   role="tabpanel"
                   aria-labelledby={`metric-tab-${locationState.metric}`}
@@ -735,13 +852,14 @@ function App() {
                 </section>
 
                 <SourceDisclosure
+                  className="scroll-reveal"
                   fetchedAt={snapshot?.fetchedAt ?? null}
                   expanded={sourcesExpanded}
                   onToggle={() => setSourcesExpanded((value) => !value)}
                 />
               </section>
 
-              <aside className="compare-dock" aria-labelledby="dock-heading">
+              <aside className="compare-dock scroll-reveal" aria-labelledby="dock-heading">
                 <div className="dock-heading-row">
                   <div>
                     <h2 id="dock-heading">Build a comparison</h2>
@@ -934,8 +1052,8 @@ function App() {
           <span>Evidence, not absolutes.</span>
           <span>
             Background:{" "}
-            <a href="https://reactbits.dev/backgrounds/threads" target="_blank" rel="noreferrer">
-              React Bits · Threads source
+            <a href="https://reactbits.dev/backgrounds/gradient-ascii" target="_blank" rel="noreferrer">
+              React Bits · GradientASCII
             </a>
             <span className="footer-divider">·</span>
             <a href="https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md" target="_blank" rel="noreferrer">
